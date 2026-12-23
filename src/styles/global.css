@@ -1,0 +1,173 @@
+/* Colegio Santa Elena Mixto — estilos de páginas internas */
+:root {
+  --teal: #14808f;
+  --teal-dark: #0e6a78;
+  --verde: #2fd16a;
+  --menta: #e6f0ea;
+  --gris: #4a4a4a;
+  --texto: #555;
+  --titulo: #111;
+  --borde: #d9e6df;
+  --aviso: #fff4d6;
+  --aviso-borde: #e8b93c;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Exo 2", "Segoe UI", system-ui, sans-serif;
+  color: var(--texto);
+  line-height: 1.65;
+  background: #fff;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--teal); }
+
+/* ---------- Cabecera (pizarra) ---------- */
+.cabecera {
+  position: relative;
+  background: #333 url("/img/tablero.jpg") right center / cover no-repeat;
+  text-align: center;
+  padding: 28px 16px 22px;
+  border-bottom: 18px solid var(--teal);
+}
+.cabecera::before { /* oscurece la pizarra para leer el menú */
+  content: ""; position: absolute; inset: 0;
+  background: rgba(30, 30, 30, .35);
+}
+.cabecera > * { position: relative; }
+.marca { display: inline-flex; flex-direction: column; align-items: center; text-decoration: none; color: #fff; }
+.marca img { width: 72px; height: auto; border-radius: 10px; }
+.marca-nombre { font-size: 1.6rem; font-weight: 500; line-height: 1.2; margin: 8px 0 0; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+.titulo-pagina {
+  color: #fff; font-size: 2.2rem; font-weight: 700; margin: 14px 0 6px;
+  text-shadow: 0 2px 6px rgba(0,0,0,.5);
+}
+nav.menu ul {
+  list-style: none; margin: 14px 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px;
+}
+nav.menu a {
+  color: #fff; text-decoration: none; font-weight: 600; font-size: 1.02rem;
+  text-shadow: 0 1px 3px rgba(0,0,0,.6);
+}
+nav.menu a:hover { color: #bff0d3; }
+nav.menu a[aria-current="page"] { color: var(--verde); }
+
+.menu-boton { display: none; }
+@media (max-width: 760px) {
+  .menu-boton {
+    display: inline-block; margin-top: 10px; background: var(--teal); color: #fff;
+    border: 0; border-radius: 6px; padding: 8px 16px; font: inherit; font-weight: 600; cursor: pointer;
+  }
+  nav.menu ul { display: none; flex-direction: column; gap: 10px; }
+  nav.menu.abierto ul { display: flex; }
+  .titulo-pagina { font-size: 1.7rem; }
+}
+
+/* ---------- Secciones ---------- */
+main { display: block; }
+.seccion { padding: 56px 20px; }
+.seccion.menta { background: var(--menta); }
+.contenedor { max-width: 980px; margin: 0 auto; }
+.seccion h2 { color: var(--titulo); font-size: 1.6rem; margin: 0 0 4px; text-align: center; }
+.seccion .subtitulo { text-align: center; font-size: 1.2rem; color: #222; margin: 0 0 26px; }
+.seccion h3 { color: var(--titulo); font-size: 1.2rem; margin: 0 0 8px; }
+.centrado { text-align: center; max-width: 820px; margin: 0 auto; }
+
+.dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+@media (max-width: 760px) { .dos-columnas { grid-template-columns: 1fr; } }
+
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; }
+.tarjeta {
+  background: #fff; border: 1px solid var(--borde); border-top: 5px solid var(--teal);
+  border-radius: 10px; padding: 22px; box-shadow: 0 2px 8px rgba(0,0,0,.04);
+}
+.tarjeta img { border-radius: 6px; margin-bottom: 14px; width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+
+.galeria { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; }
+.galeria img { width: 100%; aspect-ratio: 3/2; object-fit: cover; }
+@media (max-width: 720px) { .galeria { grid-template-columns: repeat(2, 1fr); } }
+
+.lista-valores { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0; list-style: none; }
+.lista-valores li {
+  background: var(--teal); color: #fff; border-radius: 999px; padding: 6px 16px; font-weight: 600;
+}
+
+/* Línea de tiempo (Historia) */
+.linea-tiempo { position: relative; margin: 0 auto; max-width: 760px; padding-left: 34px; }
+.linea-tiempo::before { content: ""; position: absolute; left: 10px; top: 4px; bottom: 4px; width: 4px; background: var(--teal); border-radius: 2px; }
+.hito { position: relative; margin-bottom: 30px; }
+.hito::before {
+  content: ""; position: absolute; left: -31px; top: 6px; width: 16px; height: 16px;
+  border-radius: 50%; background: var(--verde); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--teal);
+}
+.hito .anio { font-size: 1.5rem; font-weight: 700; color: var(--teal); line-height: 1.2; }
+
+/* Pasos (Admisiones) */
+.pasos { counter-reset: paso; list-style: none; padding: 0; display: grid; gap: 16px; }
+.pasos li { counter-increment: paso; position: relative; padding: 16px 18px 16px 70px; background: #fff; border-radius: 10px; border: 1px solid var(--borde); }
+.pasos li::before {
+  content: counter(paso); position: absolute; left: 16px; top: 14px; width: 38px; height: 38px;
+  border-radius: 50%; background: var(--teal); color: #fff; font-weight: 700; font-size: 1.2rem;
+  display: grid; place-items: center;
+}
+table.tabla { width: 100%; border-collapse: collapse; background: #fff; }
+.tabla th, .tabla td { padding: 10px 14px; border-bottom: 1px solid var(--borde); text-align: left; }
+.tabla th { background: var(--teal); color: #fff; }
+
+/* Contacto */
+.datos-contacto p { margin: 0 0 14px; }
+.datos-contacto strong { color: var(--titulo); display: block; }
+.mapa { width: 100%; height: 340px; border: 0; border-radius: 10px; }
+form.formulario { display: grid; gap: 12px; }
+form.formulario label { font-weight: 600; color: var(--titulo); font-size: .95rem; }
+form.formulario input, form.formulario textarea, form.formulario select {
+  width: 100%; padding: 10px 12px; border: 1px solid #c8d6ce; border-radius: 6px; font: inherit; color: #333;
+}
+.boton {
+  display: inline-block; background: var(--teal); color: #fff; border: 0; border-radius: 6px;
+  padding: 11px 22px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.boton:hover { background: var(--teal-dark); }
+
+/* ---------- Marca de texto provisional ---------- */
+.provisional {
+  background: var(--aviso);
+  outline: 2px dashed var(--aviso-borde);
+  outline-offset: 4px;
+  border-radius: 4px;
+  position: relative;
+}
+.provisional::after {
+  content: "Texto provisional";
+  position: absolute; top: -14px; right: 6px;
+  background: var(--aviso-borde); color: #3a2a00;
+  font-size: .68rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
+  padding: 1px 7px; border-radius: 4px; line-height: 1.5;
+}
+.pendiente { background: var(--aviso); border-bottom: 2px dashed var(--aviso-borde); padding: 0 4px; font-style: italic; }
+.aviso-borrador {
+  background: var(--aviso); border-bottom: 1px solid var(--aviso-borde); color: #5a4300;
+  text-align: center; font-size: .9rem; padding: 6px 12px;
+}
+
+/* ---------- Pie de página ---------- */
+.pie { background: var(--gris); color: #f2f2f2; padding: 50px 20px 24px; font-size: .9rem; }
+.pie a { color: #fff; display: inline-block; padding: 4px 0; }
+.pie .contenedor { max-width: 760px; }
+.pie-marca { display: flex; gap: 10px; align-items: center; }
+.pie-marca img { width: 40px; border-radius: 6px; }
+.pie-marca b { font-size: 1.25rem; font-weight: 500; display: block; }
+.pie-marca small { font-size: .8rem; }
+.pie-datos { margin: 14px 0 30px 6px; line-height: 1.4; }
+.pie-columnas { display: grid; grid-template-columns: 1fr 1fr 1.5fr 1.3fr; gap: 20px; }
+.pie-columnas ul { list-style: none; margin: 0; padding: 0; }
+.pie-columnas li { margin-bottom: 6px; }
+.pie-columnas li a { font-weight: 600; }
+.pie-columnas h2 { margin: 0 0 4px; font-size: 1rem; }
+.pie-columnas p { margin: 0; line-height: 1.5; }
+.pie-legal { border-top: 1px solid #777; margin-top: 40px; padding-top: 16px; text-align: center; font-size: .78rem; color: #ccc; }
+@media (max-width: 720px) { .pie-columnas { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .cabecera { background-image: url("/img/tablero-sm.jpg"); } }
+.marca img { border-radius: 0; filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); }

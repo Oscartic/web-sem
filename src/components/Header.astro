@@ -1,0 +1,45 @@
+---
+interface Props {
+  tituloPagina?: string;
+}
+const { tituloPagina } = Astro.props;
+
+const enlaces = [
+  { texto: "Inicio", url: "/" },
+  { texto: "Institucional", url: "/institucional/" },
+  { texto: "Nuestro Colegio", url: "/nuestro-colegio/" },
+  { texto: "Historia", url: "/historia/" },
+  { texto: "Admisiones", url: "/admisiones/" },
+  { texto: "Actividades", url: "/actividades/" },
+  { texto: "Contacto", url: "/contacto/" },
+];
+
+const actual = Astro.url.pathname;
+const Nombre = tituloPagina ? "span" : "h1";
+---
+<header class="cabecera">
+  <a class="marca" href="/">
+    <img src="/img/escudo.png" alt="" width="675" height="596" />
+    <Nombre class="marca-nombre">Colegio Santa Elena Mixto</Nombre>
+  </a>
+  {tituloPagina && <h1 class="titulo-pagina">{tituloPagina}</h1>}
+  <button class="menu-boton" aria-expanded="false" aria-controls="menu-principal">Menú</button>
+  <nav class="menu" id="menu-principal" aria-label="Menú principal">
+    <ul>
+      {enlaces.map((enlace) => (
+        <li>
+          <a href={enlace.url} aria-current={enlace.url === actual ? "page" : undefined}>{enlace.texto}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const boton = document.querySelector(".menu-boton");
+  const menu = document.querySelector("#menu-principal");
+  boton?.addEventListener("click", () => {
+    const abierto = menu?.classList.toggle("abierto");
+    boton.setAttribute("aria-expanded", String(abierto));
+  });
+</script>
